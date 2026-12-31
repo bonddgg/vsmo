@@ -1,0 +1,23 @@
+# Base URL of the upstream API. Change this first if VSM's domain changes.
+API_BASE_URL=https://vsmov.com/api
+
+# Items per catalog/search page.
+ITEMS_PER_PAGE=24
+
+# Upstream request concurrency limit. Lower this if you start seeing more 429s.
+MAX_CONCURRENT=4
+
+# In-memory response cache size and per-endpoint TTLs (ms).
+MAX_CACHE_ENTRIES=500
+SEARCH_CACHE_TTL_MS=120000
+LIST_CACHE_TTL_MS=180000
+GENRE_CACHE_TTL_MS=600000
+DETAIL_CACHE_TTL_MS=300000
+
+# --- Image proxy (black poster/thumbnail workaround) -----------------------
+# Leave this off until you've confirmed the cause (see README's "Black
+# poster/thumbnail" section). If a direct test shows the image CDN needs a
+# matching Referer header, set this to true and the addon will fetch
+# images itself and re-serve them instead of linking the raw CDN URL.
+IMAGE_PROXY_ENABLED=false
+IMAGE_PROXY_REFERER=https://vsmov.com/
